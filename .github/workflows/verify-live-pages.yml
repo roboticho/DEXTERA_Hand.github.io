@@ -1,0 +1,91 @@
+name: Verify public DEXTERA Pages
+on:
+  push:
+    branches: [verify/dextera-pages]
+permissions: {}
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public HTML, meshes and viewer interactions in Chrome
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import shutil
+          import subprocess
+          import time
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+          from xml.etree import ElementTree
+
+          base = "https://roboticho.github.io/DEXTERA_Hand.github.io/"
+          expected = "3707024e37fb225ef15d8f7f5cd27d3b4b22ffdd"
+          versioned = base + "index.html?rev=e1dcaf2"
+          def check_page(url):
+              with urlopen(url, timeout=20) as r:
+                  data = r.read()
+                  digest = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+                  print("Public HTML", r.status, r.url, "bytes", len(data), "blob", digest,
+                        "cache-control", r.headers.get("Cache-Control"), "age", r.headers.get("Age"), flush=True)
+                  return digest == expected
+
+          default_ok = check_page(base)
+          assert check_page(versioned), "Versioned URL does not serve the expected release"
+          model = ElementTree.fromstring(urlopen(base + "models/dextera-concept.urdf", timeout=20).read())
+          parts = {m.attrib["filename"] for m in model.findall(".//mesh")}
+          for part in sorted(parts):
+              with urlopen(base + "models/" + part, timeout=20) as r:
+                  assert r.status == 200 and len(r.read()) >= 84, part
+          print("Live model", model.attrib["name"], "STL assets", len(parts), flush=True)
+
+          def api(method, path, payload=None):
+              body = None if payload is None else json.dumps(payload).encode()
+              req = Request("http://127.0.0.1:9515" + path, data=body, method=method, headers={"Content-Type": "application/json"})
+              try:
+                  with urlopen(req, timeout=60) as r: return json.load(r).get("value")
+              except HTTPError as ex:
+                  print("ChromeDriver error", ex.read().decode()[:900])
+                  raise
+          chrome = shutil.which("google-chrome") or shutil.which("chromium")
+          driver = shutil.which("chromedriver") or "/usr/local/share/chromedriver-linux64/chromedriver"
+          with subprocess.Popen([driver, "--port=9515"], stdout=subprocess.DEVNULL) as service:
+              session = None
+              try:
+                  for _ in range(60):
+                      try:
+                          if api("GET", "/status")["ready"]: break
+                      except (OSError, URLError): pass
+                      time.sleep(.25)
+                  opts = {"args":["--headless=new","--disable-dev-shm-usage","--window-size=1440,960","--enable-unsafe-swiftshader"]}
+                  if chrome: opts["binary"] = chrome
+                  session = api("POST", "/session", {"capabilities":{"alwaysMatch":{"browserName":"chrome","goog:chromeOptions":opts}}})["sessionId"]
+                  prefix = "/session/" + session
+                  def js(script):
+                      return api("POST", prefix + "/execute/sync", {"script":script,"args":[]})
+                  def wait(script):
+                      for _ in range(100):
+                          v = js(script)
+                          if v: return v
+                          time.sleep(.2)
+                      raise RuntimeError("Missing browser state: " + script)
+                  api("POST", prefix + "/url", {"url":versioned+"#lab"})
+                  wait("return !document.querySelector('#laboratory')?.hidden && document.querySelectorAll('#sliders input').length === 3")
+                  js("document.querySelector('#digits [data-digit=thumb]').click()")
+                  wait("return document.querySelectorAll('#sliders input').length === 4")
+                  js("document.querySelector('#digits [data-digit=index]').click(); document.querySelector('#presets [data-pose=grasp]').click()")
+                  wait("return document.querySelector('#q-index_pip').value === '71'")
+                  js("const s=document.querySelector('#q-index_pip'); s.value=60; s.dispatchEvent(new Event('input',{bubbles:true}));")
+                  wait("return document.querySelector('#coupling').textContent.includes('42°')")
+                  print("Chrome verified viewer, thumb sliders, grasp preset and DIP coupling", js("return document.title"), flush=True)
+                  api("POST", prefix+"/url", {"url":base if default_ok else versioned})
+                  wait("return !document.getElementById('home')?.hidden && document.querySelector('#hero-hand')?.width > 300 && document.querySelector('#digits')?.children.length === 5")
+                  js("document.querySelector('.hero-actions a[href=\"#lab\"]').click()")
+                  wait("return location.hash === '#lab' && !document.getElementById('laboratory').hidden")
+                  print("Chrome verified product homepage and viewer navigation. Default URL matches release:", default_ok, flush=True)
+              finally:
+                  try:
+                      if session: api("DELETE","/session/"+session)
+                  finally:
+                      service.terminate()
