@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXTERA concept geometry. Dimensions in metres. Joint limits are illustrative. -->
+<robot name="dextera_concept">
+  <material name="shell"><color rgba="0.72 0.74 0.75 1"/></material>
+  <material name="bright"><color rgba="0.88 0.9 0.9 1"/></material>
+  <material name="graphite"><color rgba="0.17 0.19 0.21 1"/></material>
+  <material name="rubber"><color rgba="0.115 0.125 0.13 1"/></material>
+  <material name="steel"><color rgba="0.45 0.49 0.52 1"/></material>
+  <material name="accent"><color rgba="0.96 0.29 0.085 1"/></material>
+  <material name="slot"><color rgba="0.055 0.062 0.07 1"/></material>
+  <link name="palm">
+    <visual><origin xyz="0 -0.016 0" rpy="0 0 0"/><geometry><mesh filename="meshes/cuff.stl" scale="0.05 0.017 0.032"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 -0.012 0" rpy="0 0 0"/><geometry><mesh filename="meshes/cuff.stl" scale="0.051 0.0025 0.0325"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0 -0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/cuff.stl" scale="0.046 0.012 0.029"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.005 0" rpy="0 0 0"/><geometry><mesh filename="meshes/palm.stl" scale="0.087 0.083 0.024"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.008 0.008" rpy="0 0 0"/><geometry><mesh filename="meshes/palm.stl" scale="0.084 0.074 0.012"/></geometry><material name="shell"/></visual>
+    <visual><origin xyz="0 0.01 -0.01" rpy="0 0 0"/><geometry><mesh filename="meshes/palm.stl" scale="0.078 0.069 0.007"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="-0.0295 0.028 0.013" rpy="0 0 -0.16"/><geometry><mesh filename="meshes/spine.stl" scale="0.0146 0.047 0.0055"/></geometry><material name="bright"/></visual>
+    <visual><origin xyz="-0.0275 0.032 0.0154" rpy="0 0 -0.16"/><geometry><mesh filename="meshes/spine.stl" scale="0.0024 0.03149 0.0014"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.01 0.031 0.013" rpy="0 0 -0.04"/><geometry><mesh filename="meshes/spine.stl" scale="0.0146 0.051 0.0055"/></geometry><material name="bright"/></visual>
+    <visual><origin xyz="-0.008 0.035 0.0154" rpy="0 0 -0.04"/><geometry><mesh filename="meshes/spine.stl" scale="0.0024 0.03417 0.0014"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0.0098 0.029 0.013" rpy="0 0 0.07"/><geometry><mesh filename="meshes/spine.stl" scale="0.0146 0.049 0.0055"/></geometry><material name="bright"/></visual>
+    <visual><origin xyz="0.0118 0.033 0.0154" rpy="0 0 0.07"/><geometry><mesh filename="meshes/spine.stl" scale="0.0024 0.03283 0.0014"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0.0285 0.023 0.013" rpy="0 0 0.19"/><geometry><mesh filename="meshes/spine.stl" scale="0.0146 0.041 0.0055"/></geometry><material name="bright"/></visual>
+    <visual><origin xyz="0.0305 0.027 0.0154" rpy="0 0 0.19"/><geometry><mesh filename="meshes/spine.stl" scale="0.0024 0.02747 0.0014"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.021 0.024 0.0143" rpy="0 0 0"/><geometry><cylinder radius="0.00225" length="0.001"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.021 0.024 0.01455" rpy="0 0 0"/><geometry><cylinder radius="0.001" length="0.0011"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.02 0.023 0.0143" rpy="0 0 0"/><geometry><cylinder radius="0.00225" length="0.001"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0.02 0.023 0.01455" rpy="0 0 0"/><geometry><cylinder radius="0.001" length="0.0011"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.033 0.064 0.0143" rpy="0 0 0"/><geometry><cylinder radius="0.00225" length="0.001"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.033 0.064 0.01455" rpy="0 0 0"/><geometry><cylinder radius="0.001" length="0.0011"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.032 0.062 0.0143" rpy="0 0 0"/><geometry><cylinder radius="0.00225" length="0.001"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0.032 0.062 0.01455" rpy="0 0 0"/><geometry><cylinder radius="0.001" length="0.0011"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.002 0.021 0.0141" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.012 0.0022 0.001"/></geometry><material name="accent"/></visual>
+  </link>
+  <link name="index_socket">
+    <visual><origin xyz="0 -0.006 0" rpy="0 0 0"/><geometry><mesh filename="meshes/cuff.stl" scale="0.018 0.01 0.015"/></geometry><material name="graphite"/></visual>
+  </link>
+  <link name="index_mcp_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.00646" length="0.0184"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.0093 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0047158" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.00985 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0031654" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.0103 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.001615" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.0093 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0047158" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.00985 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0031654" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.0103 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.001615" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.0136 0.03256 0.012"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0021318 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/armor.stl" scale="0.017 0.03108 0.0117"/></geometry><material name="shell"/></visual>
+    <visual><origin xyz="0 0.00481 -0.00465" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.01479 0.02886 0.00825"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.00777 0.00785" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.00646 0.0185 0.0013"/></geometry><material name="bright"/></visual>
+  </link>
+  <link name="index_pip_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0059109" length="0.016955"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.0085775 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.004315" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.0091275 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0028963" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.0095775 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0014777" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.0085775 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.004315" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.0091275 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0028963" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.0095775 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0014777" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.012444 0.02288 0.01072"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0019506 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/armor.stl" scale="0.015555 0.02184 0.010452"/></geometry><material name="shell"/></visual>
+    <visual><origin xyz="0 0.00338 -0.004154" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.0135329 0.02028 0.00737"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.00546 0.007194" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.0059109 0.013 0.0013"/></geometry><material name="bright"/></visual>
+  </link>
+  <link name="index_dip_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0053618" length="0.01551"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.007855 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0039141" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.008405 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0026273" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.008855 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0013404" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.007855 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0039141" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.008405 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0026273" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.008855 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0013404" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.011288 0.0176 0.00944"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0017694 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/tip.stl" scale="0.01411 0.0202 0.009204"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0026 -0.003658" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.0122757 0.0156 0.00649"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.0038 0.00572" rpy="0 0 0"/><geometry><mesh filename="meshes/tip.stl" scale="0.0103003 0.013 0.002596"/></geometry><material name="steel"/></visual>
+  </link>
+  <link name="middle_socket">
+    <visual><origin xyz="0 -0.006 0" rpy="0 0 0"/><geometry><mesh filename="meshes/cuff.stl" scale="0.019 0.01 0.015"/></geometry><material name="graphite"/></visual>
+  </link>
+  <link name="middle_mcp_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.00684" length="0.0194"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.0098 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0049932" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.01035 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0033516" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.0108 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.00171" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.0098 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0049932" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.01035 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0033516" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.0108 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.00171" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.0144 0.03564 0.012"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0022572 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/armor.stl" scale="0.018 0.03402 0.0117"/></geometry><material name="shell"/></visual>
+    <visual><origin xyz="0 0.005265 -0.00465" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.01566 0.03159 0.00825"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.008505 0.00785" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.00684 0.02025 0.0013"/></geometry><material name="bright"/></visual>
+  </link>
+  <link name="middle_pip_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0062586" length="0.01787"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.009035 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0045688" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.009585 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0030667" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.010035 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0015646" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.009035 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0045688" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.009585 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0030667" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.010035 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0015646" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.013176 0.02508 0.01072"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0020653 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/armor.stl" scale="0.01647 0.02394 0.010452"/></geometry><material name="shell"/></visual>
+    <visual><origin xyz="0 0.003705 -0.004154" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.0143289 0.02223 0.00737"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.005985 0.007194" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.0062586 0.01425 0.0013"/></geometry><material name="bright"/></visual>
+  </link>
+  <link name="middle_dip_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0056772" length="0.01634"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.00827 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0041444" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.00882 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0027818" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.00927 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0014193" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.00827 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0041444" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.00882 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0027818" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.00927 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0014193" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.011952 0.01848 0.00944"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0018735 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/tip.stl" scale="0.01494 0.02121 0.009204"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.00273 -0.003658" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.0129978 0.01638 0.00649"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.00399 0.00572" rpy="0 0 0"/><geometry><mesh filename="meshes/tip.stl" scale="0.0109062 0.01365 0.002596"/></geometry><material name="steel"/></visual>
+  </link>
+  <link name="ring_socket">
+    <visual><origin xyz="0 -0.006 0" rpy="0 0 0"/><geometry><mesh filename="meshes/cuff.stl" scale="0.018 0.01 0.015"/></geometry><material name="graphite"/></visual>
+  </link>
+  <link name="ring_mcp_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.00646" length="0.0184"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.0093 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0047158" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.00985 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0031654" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.0103 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.001615" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.0093 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0047158" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.00985 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0031654" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.0103 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.001615" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.0136 0.03344 0.012"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0021318 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/armor.stl" scale="0.017 0.03192 0.0117"/></geometry><material name="shell"/></visual>
+    <visual><origin xyz="0 0.00494 -0.00465" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.01479 0.02964 0.00825"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.00798 0.00785" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.00646 0.019 0.0013"/></geometry><material name="bright"/></visual>
+  </link>
+  <link name="ring_pip_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0059109" length="0.016955"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.0085775 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.004315" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.0091275 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0028963" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.0095775 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0014777" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.0085775 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.004315" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.0091275 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0028963" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.0095775 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0014777" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.012444 0.02376 0.01072"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0019506 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/armor.stl" scale="0.015555 0.02268 0.010452"/></geometry><material name="shell"/></visual>
+    <visual><origin xyz="0 0.00351 -0.004154" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.0135329 0.02106 0.00737"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.00567 0.007194" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.0059109 0.0135 0.0013"/></geometry><material name="bright"/></visual>
+  </link>
+  <link name="ring_dip_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0053618" length="0.01551"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.007855 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0039141" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.008405 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0026273" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.008855 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0013404" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.007855 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0039141" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.008405 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0026273" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.008855 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0013404" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.011288 0.0176 0.00944"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0017694 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/tip.stl" scale="0.01411 0.0202 0.009204"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0026 -0.003658" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.0122757 0.0156 0.00649"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.0038 0.00572" rpy="0 0 0"/><geometry><mesh filename="meshes/tip.stl" scale="0.0103003 0.013 0.002596"/></geometry><material name="steel"/></visual>
+  </link>
+  <link name="little_socket">
+    <visual><origin xyz="0 -0.006 0" rpy="0 0 0"/><geometry><mesh filename="meshes/cuff.stl" scale="0.0165 0.01 0.015"/></geometry><material name="graphite"/></visual>
+  </link>
+  <link name="little_mcp_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.00589" length="0.0169"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.00855 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0042997" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.0091 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0028861" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.00955 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0014725" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.00855 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0042997" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.0091 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0028861" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.00955 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0014725" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.0124 0.02684 0.012"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0019437 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/armor.stl" scale="0.0155 0.02562 0.0117"/></geometry><material name="shell"/></visual>
+    <visual><origin xyz="0 0.003965 -0.00465" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.013485 0.02379 0.00825"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.006405 0.00785" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.00589 0.01525 0.0013"/></geometry><material name="bright"/></visual>
+  </link>
+  <link name="little_pip_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0053894" length="0.0155825"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.0078913 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0039342" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.0084413 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0026408" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.0088913 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0013473" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.0078913 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0039342" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.0084413 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0026408" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.0088913 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0013473" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.011346 0.01936 0.01072"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0017785 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/armor.stl" scale="0.0141825 0.01848 0.010452"/></geometry><material name="shell"/></visual>
+    <visual><origin xyz="0 0.00286 -0.004154" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.0123388 0.01716 0.00737"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.00462 0.007194" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.0053894 0.011 0.0013"/></geometry><material name="bright"/></visual>
+  </link>
+  <link name="little_dip_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0048887" length="0.014265"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.0072325 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0035688" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.0077825 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0023955" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.0082325 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0012222" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.0072325 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0035688" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.0077825 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0023955" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.0082325 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0012222" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.010292 0.01496 0.00944"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0016133 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/tip.stl" scale="0.012865 0.01717 0.009204"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.00221 -0.003658" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.0111926 0.01326 0.00649"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.00323 0.00572" rpy="0 0 0"/><geometry><mesh filename="meshes/tip.stl" scale="0.0093915 0.01105 0.002596"/></geometry><material name="steel"/></visual>
+  </link>
+  <link name="thumb_mount">
+    <visual><origin xyz="-0.003 -0.006 0" rpy="0 0 0.58"/><geometry><mesh filename="meshes/cuff.stl" scale="0.023 0.016 0.021"/></geometry><material name="steel"/></visual>
+  </link>
+  <link name="thumb_base">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.00722" length="0.0204"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.0103 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0052706" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.01085 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0035378" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.0113 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.001805" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.0103 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0052706" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.01085 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0035378" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.0113 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.001805" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.0152 0.0264 0.0144"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0023826 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/armor.stl" scale="0.019 0.0252 0.01404"/></geometry><material name="shell"/></visual>
+    <visual><origin xyz="0 0.0039 -0.00558" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.01653 0.0234 0.0099"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.0063 0.00908" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.00722 0.015 0.0013"/></geometry><material name="bright"/></visual>
+  </link>
+  <link name="thumb_proximal">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.006764" length="0.0192"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.0097 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0049377" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.01025 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0033144" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.0107 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.001691" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.0097 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0049377" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.01025 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0033144" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.0107 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.001691" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.01424 0.02464 0.0128"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0022321 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/armor.stl" scale="0.0178 0.02352 0.01248"/></geometry><material name="shell"/></visual>
+    <visual><origin xyz="0 0.00364 -0.00496" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.015486 0.02184 0.0088"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.00588 0.00826" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.006764 0.014 0.0013"/></geometry><material name="bright"/></visual>
+  </link>
+  <link name="thumb_distal">
+    <visual><origin xyz="0 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.00627" length="0.0179"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="-0.00905 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0045771" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="-0.0096 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0030723" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="-0.01005 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0015675" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0.00905 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0045771" length="0.0013"/></geometry><material name="steel"/></visual>
+    <visual><origin xyz="0.0096 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0030723" length="0.0013"/></geometry><material name="slot"/></visual>
+    <visual><origin xyz="0.01005 0 0" rpy="0 1.5707963 0"/><geometry><cylinder radius="0.0015675" length="0.001"/></geometry><material name="accent"/></visual>
+    <visual><origin xyz="0 0.001 0" rpy="0 0 0"/><geometry><mesh filename="meshes/spine.stl" scale="0.0132 0.01936 0.0112"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.0020691 0.002" rpy="0 0 0"/><geometry><mesh filename="meshes/tip.stl" scale="0.0165 0.02222 0.01092"/></geometry><material name="graphite"/></visual>
+    <visual><origin xyz="0 0.00286 -0.00434" rpy="0 0 0"/><geometry><mesh filename="meshes/pad.stl" scale="0.014355 0.01716 0.0077"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 0.00418 0.0066" rpy="0 0 0"/><geometry><mesh filename="meshes/tip.stl" scale="0.012045 0.0143 0.00308"/></geometry><material name="steel"/></visual>
+  </link>
+  <joint name="index_spread" type="revolute">
+    <parent link="palm"/><child link="index_socket"/>
+    <origin xyz="-0.031 0.082 0" rpy="0 0 0.1047198"/><axis xyz="0 0 1"/>
+    <limit lower="-0.2792527" upper="0.2792527" effort="0" velocity="0"/>
+  </joint>
+  <joint name="index_mcp" type="revolute">
+    <parent link="index_socket"/><child link="index_mcp_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.4660766" effort="0" velocity="0"/>
+  </joint>
+  <joint name="index_pip" type="revolute">
+    <parent link="index_mcp_link"/><child link="index_pip_link"/>
+    <origin xyz="0 0.037 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.7104227" effort="0" velocity="0"/>
+  </joint>
+  <joint name="index_dip" type="revolute">
+    <parent link="index_pip_link"/><child link="index_dip_link"/>
+    <origin xyz="0 0.026 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.2042772" effort="0" velocity="0"/>
+    <mimic joint="index_pip" multiplier="0.7" offset="0"/>
+  </joint>
+  <joint name="middle_spread" type="revolute">
+    <parent link="palm"/><child link="middle_socket"/>
+    <origin xyz="-0.0105 0.086 0" rpy="0 0 0.0174533"/><axis xyz="0 0 1"/>
+    <limit lower="-0.2792527" upper="0.2792527" effort="0" velocity="0"/>
+  </joint>
+  <joint name="middle_mcp" type="revolute">
+    <parent link="middle_socket"/><child link="middle_mcp_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.4660766" effort="0" velocity="0"/>
+  </joint>
+  <joint name="middle_pip" type="revolute">
+    <parent link="middle_mcp_link"/><child link="middle_pip_link"/>
+    <origin xyz="0 0.0405 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.7104227" effort="0" velocity="0"/>
+  </joint>
+  <joint name="middle_dip" type="revolute">
+    <parent link="middle_pip_link"/><child link="middle_dip_link"/>
+    <origin xyz="0 0.0285 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.2042772" effort="0" velocity="0"/>
+    <mimic joint="middle_pip" multiplier="0.7" offset="0"/>
+  </joint>
+  <joint name="ring_spread" type="revolute">
+    <parent link="palm"/><child link="ring_socket"/>
+    <origin xyz="0.0105 0.084 0" rpy="0 0 -0.0698132"/><axis xyz="0 0 1"/>
+    <limit lower="-0.2792527" upper="0.2792527" effort="0" velocity="0"/>
+  </joint>
+  <joint name="ring_mcp" type="revolute">
+    <parent link="ring_socket"/><child link="ring_mcp_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.4660766" effort="0" velocity="0"/>
+  </joint>
+  <joint name="ring_pip" type="revolute">
+    <parent link="ring_mcp_link"/><child link="ring_pip_link"/>
+    <origin xyz="0 0.038 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.7104227" effort="0" velocity="0"/>
+  </joint>
+  <joint name="ring_dip" type="revolute">
+    <parent link="ring_pip_link"/><child link="ring_dip_link"/>
+    <origin xyz="0 0.027 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.2042772" effort="0" velocity="0"/>
+    <mimic joint="ring_pip" multiplier="0.7" offset="0"/>
+  </joint>
+  <joint name="little_spread" type="revolute">
+    <parent link="palm"/><child link="little_socket"/>
+    <origin xyz="0.0305 0.077 0" rpy="0 0 -0.1570796"/><axis xyz="0 0 1"/>
+    <limit lower="-0.2792527" upper="0.2792527" effort="0" velocity="0"/>
+  </joint>
+  <joint name="little_mcp" type="revolute">
+    <parent link="little_socket"/><child link="little_mcp_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.4660766" effort="0" velocity="0"/>
+  </joint>
+  <joint name="little_pip" type="revolute">
+    <parent link="little_mcp_link"/><child link="little_pip_link"/>
+    <origin xyz="0 0.0305 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.7104227" effort="0" velocity="0"/>
+  </joint>
+  <joint name="little_dip" type="revolute">
+    <parent link="little_pip_link"/><child link="little_dip_link"/>
+    <origin xyz="0 0.022 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.2042772" effort="0" velocity="0"/>
+    <mimic joint="little_pip" multiplier="0.7" offset="0"/>
+  </joint>
+  <joint name="thumb_oppose" type="revolute">
+    <parent link="palm"/><child link="thumb_mount"/>
+    <origin xyz="-0.032 0.034 -0.002" rpy="0 0 0"/><axis xyz="0 -1 0"/>
+    <limit lower="0" upper="1.2566371" effort="0" velocity="0"/>
+  </joint>
+  <joint name="thumb_spread" type="revolute">
+    <parent link="thumb_mount"/><child link="thumb_base"/>
+    <origin xyz="-0.003 0.004 0" rpy="0 0 0.85"/><axis xyz="0 0 1"/>
+    <limit lower="-0.3839724" upper="0.5235988" effort="0" velocity="0"/>
+  </joint>
+  <joint name="thumb_mcp" type="revolute">
+    <parent link="thumb_base"/><child link="thumb_proximal"/>
+    <origin xyz="0 0.03 0" rpy="0 0 -0.12"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.1868239" effort="0" velocity="0"/>
+  </joint>
+  <joint name="thumb_ip" type="revolute">
+    <parent link="thumb_proximal"/><child link="thumb_distal"/>
+    <origin xyz="0 0.028 0" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="0" upper="1.43117" effort="0" velocity="0"/>
+  </joint>
+</robot>
